@@ -1,11 +1,12 @@
 public class Elevator{
 
-	private int topFloor, currentFloor;
+	private int topFloor, currentFloor, floorsTravelled;
 	
 	public Elevator(int topFloor){
 		if(topFloor>=1){
 			this.topFloor = topFloor;
-			currenFloor = 1;
+			currentFloor = 1;
+			floorsTravelled = 0;
 		}
 	}
 	
@@ -14,11 +15,19 @@ public class Elevator{
 	}
 	
 	public int getFloorsTravelled(){
-	
-	public boolean goTo(int Floor){
-		return(topFloor<=Floor);
-		if(topFloor<=Floor&&currentFloor!=Floor){
-			currentFloor = Floor;
+		return floorsTravelled;
 	}
 	
-	public ge
+	public boolean goTo(int Floor){
+		if((topFloor>=Floor)&&(Floor>0)&&(currentFloor!=Floor)){
+			floorsTravelled += Math.abs(currentFloor-Floor);
+			currentFloor = Floor;
+			return true;
+		}
+		return false;
+	}
+	
+	public String toString(){
+		return("Floor " + currentFloor + " of " + topFloor);
+	}
+}
